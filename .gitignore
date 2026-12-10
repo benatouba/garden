@@ -22,3 +22,4 @@ devenv.local.yaml
 # Notes synced from Vivere are build inputs, not committed content.
 content/*
 !content/index.md
+.envrc
