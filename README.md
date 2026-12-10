@@ -1,7 +1,8 @@
 [![Netlify Status](https://api.netlify.com/api/v1/badges/e9be4436-7b37-4a4e-804c-5ffc86aa36fa/deploy-status)](https://app.netlify.com/projects/vivere-garden/deploys)
+
 # Quartz Garden
 
-This is a standard Quartz v4 setup with a custom layout/theme and a simple note sync step.
+This garden uses upstream Quartz 5.5.0 with a custom layout and theme and a Vivere note sync step.
 
 Notes are pulled from the private repository `https://github.com/benatouba/vivere.git` into `content/` before each build.
 
@@ -17,10 +18,10 @@ The entry note is `content/index.md` (from `index.md` in `benatouba/vivere`).
 npm ci
 ```
 
-2. Create `.env` from `.env.example` and set your GitHub token:
+2. Create `.env` from `env.example` and set your GitHub token:
 
 ```bash
-cp .env.example .env
+cp env.example .env
 ```
 
 Required `.env` variables:
@@ -62,7 +63,13 @@ Build production output:
 npm run build
 ```
 
-`npm run build` includes a security check that fails the build if alias redirects in `public/` point to notes marked `publish: private` or `publish: false`.
+To preview the committed notes from a local Vivere checkout, without a GitHub token:
+
+```bash
+OBSIDIAN_SOURCE_GIT_URL=file:///path/to/vivere npm run build
+```
+
+`npm run build` checks that `public/` includes the home page and does not contain pages or alias redirects for notes marked `publish: private` or `publish: false`.
 
 Sync only:
 
@@ -76,7 +83,7 @@ This repository is configured for Netlify with `netlify.toml`:
 
 - Build command: `npm run build`
 - Publish directory: `public`
-- Node version: `22`
+- Node version: `22.22.0` (Quartz requires `22.22` or later)
 
 In Netlify site settings, add environment variables:
 

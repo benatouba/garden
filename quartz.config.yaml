@@ -6,7 +6,7 @@ configuration:
   enablePopovers: true
   analytics: null
   locale: en-US
-  baseUrl: benrlschmidt.de
+  baseUrl: garden.benrlschmidt.de
   ignorePatterns:
     - private
     - templates
@@ -63,8 +63,14 @@ configuration:
         tertiary: "#f9e2af"
         highlight: rgba(250, 179, 135, 0.12)
         textHighlight: rgba(249, 226, 175, 0.35)
+  links:
+    markdownLinkResolution: shortest
+  contentIndex:
+    enableSiteMap: true
+    enableRSS: true
+
 plugins:
-  - source: github:quartz-community/note-properties
+  - source: "@quartz-community/note-properties"
     enabled: true
     options:
       hidePropertiesView: true
@@ -72,7 +78,7 @@ plugins:
       language: yaml
     order: 5
 
-  - source: github:quartz-community/created-modified-date
+  - source: "@quartz-community/created-modified-date"
     enabled: true
     options:
       defaultDateType: modified
@@ -81,7 +87,7 @@ plugins:
         - filesystem
     order: 10
 
-  - source: github:quartz-community/syntax-highlighting
+  - source: "@quartz-community/syntax-highlighting"
     enabled: true
     options:
       theme:
@@ -90,75 +96,60 @@ plugins:
       keepBackground: false
     order: 20
 
-  - source: github:quartz-community/obsidian-flavored-markdown
+  - source: "@quartz-community/obsidian-flavored-markdown"
     enabled: true
     options:
       enableInHtmlEmbed: false
       enableCheckbox: true
     order: 30
 
-  - source: github:quartz-community/github-flavored-markdown
+  - source: "@quartz-community/github-flavored-markdown"
     enabled: true
     order: 40
 
-  - source: github:quartz-community/crawl-links
-    enabled: true
-    options:
-      markdownLinkResolution: shortest
-    order: 60
-
-  - source: github:quartz-community/description
+  - source: "@quartz-community/description"
     enabled: true
     order: 70
 
-  - source: github:quartz-community/latex
+  - source: "@quartz-community/latex"
     enabled: true
     options:
       renderEngine: katex
     order: 80
 
-  - source: github:quartz-community/citations
+  - source: "@quartz-community/citations"
     enabled: true
     options:
       bibliographyFile: ./bibliography.bib
       csl: apa
     order: 85
 
-  - source: github:quartz-community/remove-draft
+  - source: "@quartz-community/alias-redirects"
     enabled: true
 
-  - source: github:quartz-community/alias-redirects
-    enabled: true
-
-  - source: github:quartz-community/unlisted-pages
+  - source: "@quartz-community/unlisted-pages"
     enabled: true
     order: 45
 
-  - source: github:quartz-community/content-index
-    enabled: true
-    options:
-      enableSiteMap: true
-      enableRSS: true
-
-  - source: github:quartz-community/favicon
+  - source: "@quartz-community/favicon"
     enabled: true
 
-  - source: github:quartz-community/cname
+  - source: "@quartz-community/cname"
     enabled: true
 
-  - source: github:quartz-community/og-image
+  - source: "@quartz-community/og-image"
     enabled: true
 
-  - source: github:quartz-community/content-page
+  - source: "@quartz-community/content-page"
     enabled: true
 
-  - source: github:quartz-community/folder-page
+  - source: "@quartz-community/folder-page"
     enabled: true
 
-  - source: github:quartz-community/tag-page
+  - source: "@quartz-community/tag-page"
     enabled: true
 
-  - source: github:quartz-community/breadcrumbs
+  - source: "@quartz-community/breadcrumbs"
     enabled: true
     options:
       rootName: Garden
@@ -166,38 +157,38 @@ plugins:
       position: beforeBody
       priority: 5
 
-  - source: github:quartz-community/article-title
+  - source: "@quartz-community/article-title"
     enabled: true
     layout:
       position: beforeBody
       priority: 10
 
-  - source: github:quartz-community/content-meta
+  - source: "@quartz-community/content-meta"
     enabled: true
     layout:
       position: beforeBody
       priority: 20
 
-  - source: github:quartz-community/tag-list
+  - source: "@quartz-community/tag-list"
     enabled: true
     layout:
       position: beforeBody
       priority: 30
 
-  - source: github:quartz-community/page-title
+  - source: "@quartz-community/page-title"
     enabled: true
     layout:
       position: left
       priority: 10
 
-  - source: github:quartz-community/spacer
+  - source: "@quartz-community/spacer"
     enabled: true
     layout:
       position: left
       priority: 15
       display: mobile-only
 
-  - source: github:quartz-community/search
+  - source: "@quartz-community/search"
     enabled: true
     layout:
       position: left
@@ -206,21 +197,21 @@ plugins:
       groupOptions:
         grow: true
 
-  - source: github:quartz-community/darkmode
+  - source: "@quartz-community/darkmode"
     enabled: true
     layout:
       position: left
       priority: 30
       group: toolbar
 
-  - source: github:quartz-community/reader-mode
+  - source: "@quartz-community/reader-mode"
     enabled: true
     layout:
       position: left
       priority: 35
       group: toolbar
 
-  - source: github:quartz-community/explorer
+  - source: "@quartz-community/explorer"
     enabled: true
     options:
       folderClickBehavior: collapse
@@ -229,7 +220,7 @@ plugins:
       position: left
       priority: 50
 
-  - source: github:quartz-community/recent-notes
+  - source: "@quartz-community/recent-notes"
     enabled: true
     options:
       title: Recent Notes
@@ -240,20 +231,20 @@ plugins:
       position: left
       priority: 60
 
-  - source: github:quartz-community/graph
+  - source: "@quartz-community/graph"
     enabled: true
     layout:
       position: right
       priority: 10
 
-  - source: github:quartz-community/table-of-contents
+  - source: "@quartz-community/table-of-contents"
     enabled: true
     layout:
       position: right
       priority: 20
       display: desktop-only
 
-  - source: github:quartz-community/backlinks
+  - source: "@quartz-community/backlinks"
     enabled: true
     layout:
       position: right
@@ -268,7 +259,7 @@ plugins:
         ORCID: https://orcid.org/0000-0002-9669-3360
         LinkedIn: https://www.linkedin.com/in/dr-benjamin-schmidt/
 
-  - source: github:quartz-community/explicit-publish
+  - source: "@quartz-community/explicit-publish"
     enabled: true
 
 layout:

@@ -1,5 +1,4 @@
 import { componentRegistry } from "./quartz/components"
-import { AliasRedirects } from "./quartz/plugins/emitters/aliasRedirects"
 import { loadQuartzConfig, loadQuartzLayout } from "./quartz/plugins/loader/config-loader"
 
 componentRegistry.setOptionOverrides("explorer", {
@@ -28,14 +27,5 @@ componentRegistry.setOptionOverrides("recent-notes", {
   filter: (file: { slug?: string }) => file.slug !== "index",
 })
 
-const config = await loadQuartzConfig()
-
-const aliasRedirectIdx = config.plugins.emitters.findIndex(
-  (emitter) => emitter.name === "AliasRedirects",
-)
-if (aliasRedirectIdx >= 0) {
-  config.plugins.emitters.splice(aliasRedirectIdx, 1, AliasRedirects())
-}
-
-export default config
+export default await loadQuartzConfig()
 export const layout = await loadQuartzLayout()

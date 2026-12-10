@@ -15,6 +15,7 @@ export async function glob(
     await globby(pattern, {
       cwd,
       ignore: ignorePatterns,
+      // The garden deliberately gitignores notes synced from Vivere.
       gitignore: false,
     })
   ).map(toPosixPath)
