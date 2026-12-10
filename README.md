@@ -12,11 +12,13 @@ The entry note is `content/index.md` (from `index.md` in `benatouba/vivere`).
 
 ## Setup
 
-1. Install dependencies:
+1. Install dependencies with the pinned Node and npm environment:
 
 ```bash
-npm ci
+devenv tasks run garden:setup
 ```
+
+Without devenv, use Node 22.22+ and run `npm ci`.
 
 2. Create `.env` from `env.example` and set your GitHub token:
 
@@ -39,11 +41,13 @@ Token requirements:
 
 ## Local Development
 
-If you use devenv:
+To open the development shell:
 
 ```bash
 devenv shell
 ```
+
+Run `devenv up` to start the Quartz preview or `devenv test` to run the local checks and unit tests without syncing notes.
 
 Useful devenv tasks:
 

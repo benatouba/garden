@@ -1,52 +1,63 @@
-{ pkgs, ... }:
-
 {
+  config,
+  lib,
+  pkgs,
+  ...
+}: {
   languages.javascript = {
     enable = true;
     package = pkgs.nodejs_22;
     npm.enable = true;
-    pnpm.enable = true;
-    corepack.enable = true;
-    lsp.enable = true;
+    lsp = {
+      enable = true;
+      package = pkgs.vtsls;
+    };
   };
 
-  dotenv.enable = true;
+  # Note sync reads .env at runtime so the Vivere token stays out of the Nix store.
+  dotenv.disableHint = true;
 
   packages = with pkgs; [
     git
-    jq
-    shellcheck
-    vscode-json-languageserver
-    vtsls
-    vscode-langservers-extracted
     marksman
     yaml-language-server
-    nil
-    nixd
-    statix
-    deadnix
-    alejandra
   ];
 
   scripts.quartz.exec = "./quartz/bootstrap-cli.mjs";
 
   tasks = {
+    "garden:setup".exec = "npm ci";
     "garden:sync-notes".exec = "npm run sync:notes";
     "garden:build".exec = "npm run build";
     "garden:dev".exec = "npm run dev";
     "garden:check".exec = "npm run check";
     "garden:format".exec = "npm run format";
-    "garden:netlify-build".exec = "npm run build";
+    "garden:test" = {
+      exec = "npm test";
+      before = ["devenv:enterTest"];
+    };
   };
 
-  processes.frontend.exec = "npm run dev";
+  processes = lib.mkIf (!config.devenv.isTesting) {
+    frontend.exec = "npm run dev";
+  };
+
+  git-hooks.package = pkgs.prek;
+  git-hooks.hooks = {
+    alejandra.enable = true;
+    check-yaml.enable = true;
+
+    garden-prettier = {
+      enable = true;
+      name = "Prettier (npm)";
+      entry = "npm exec --no -- prettier --check --ignore-unknown --";
+      files = "\\.(css|html|[cm]?js|json|md|scss|tsx?|ya?ml)$";
+    };
+  };
 
   enterShell = ''
-    echo "Garden dev shell"
-    node --version
-    npm --version
-    pnpm --version
-    echo "LSPs in PATH: vtsls, typescript-language-server, vscode-{html,css,json,eslint}-language-server, marksman, yaml-language-server, nil, nixd"
-    echo "Use .env for OBSIDIAN_SOURCE_* settings"
+    echo "Garden dev shell (Node ${pkgs.nodejs_22.version})"
+    echo "Install dependencies: devenv tasks run garden:setup"
+    echo "Start Quartz: devenv up"
   '';
 }
