@@ -30,6 +30,9 @@ configuration:
     - steuer
     - _inbox
     - _moc
+    - _garden
+    - docs
+    - scripts
     - 202*.md
     - "*.pdf"
     - "*.docx"

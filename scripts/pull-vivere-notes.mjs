@@ -39,6 +39,8 @@ const IGNORE_PATH_SEGMENTS = new Set([
   "_moc",
   "attachments",
   "_garden",
+  "docs",
+  "scripts",
 ])
 
 const execFileAsync = (command, args, options = {}) =>
@@ -279,6 +281,13 @@ const copyTree = async (srcDir, destDir, relative = "") => {
       continue
     }
 
+    // Only copy markdown notes into content/ — prevents non-note repo files
+    // (spreadsheets, nix/lock files, JS scripts, Mermaid/Canvas files) from
+    // being emitted verbatim as static assets into public/.
+    if (!entry.name.toLowerCase().endsWith(".md")) {
+      continue
+    }
+
     await ensureDirectory(path.dirname(destPath))
     await fs.copyFile(srcPath, destPath)
     copiedFiles += 1
@@ -409,10 +418,10 @@ try {
     process.env.OBSIDIAN_SOURCE_ENTRY_NOTE ?? DEFAULT_ENTRY_NOTE,
   )
 
+  let repoDir = CLONE_DIR
   if (await pathExists(localNotes)) {
+    repoDir = path.resolve(localNotes)
     console.log(`Using local notes from ${localNotes}`)
-    await fs.rm(CLONE_DIR, { recursive: true, force: true })
-    await fs.cp(localNotes, CLONE_DIR, { recursive: true })
   } else {
     await cloneRepository({
       gitUrl,
@@ -423,7 +432,7 @@ try {
     })
   }
 
-  const sourceRoot = path.resolve(CLONE_DIR, sourceSubdir)
+  const sourceRoot = path.resolve(repoDir, sourceSubdir)
   if (!(await pathExists(sourceRoot))) {
     throw new Error(`Source subdirectory does not exist in repository: ${sourceSubdir}`)
   }
@@ -444,7 +453,16 @@ try {
     throw new Error("Failed to place entry note at content/index.md")
   }
 
-  await stampContentDates({ contentDir: CONTENT_DIR, repoDir: CLONE_DIR, sourceSubdir })
+  // Sync authoritative BibTeX bibliography from _garden/bibliography.bib when present.
+  const sourceBib = path.join(sourceRoot, "_garden", "bibliography.bib")
+  const destBib = path.join(ROOT_DIR, "bibliography.bib")
+  let syncedBibliography = false
+  if (await fileExists(sourceBib)) {
+    await fs.copyFile(sourceBib, destBib)
+    syncedBibliography = true
+  }
+
+  await stampContentDates({ contentDir: CONTENT_DIR, repoDir, sourceSubdir })
 
   console.log("Vivere notes synced.")
   console.log(`- source repo: ${gitUrl}`)
@@ -454,6 +472,7 @@ try {
   console.log(`- content dir: ${CONTENT_DIR}`)
   console.log(`- entry note source: ${entryNoteSource.relativePath}`)
   console.log("- entry note: content/index.md")
+  console.log(`- bibliography synced: ${syncedBibliography ? "yes" : "no"}`)
 } catch (error) {
   console.error("Failed to sync notes from vivere repository.")
   console.error(error instanceof Error ? error.message : String(error))
